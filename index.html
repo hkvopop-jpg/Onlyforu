@@ -1,0 +1,309 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>🌸 For Someone Special 🌸</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+
+<style>
+
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+}
+
+body{
+    font-family:'Poppins',sans-serif;
+    min-height:100vh;
+    overflow:hidden;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    padding:20px;
+
+    background:linear-gradient(
+    -45deg,
+    #ffd6e7,
+    #ffe8f2,
+    #e9d5ff,
+    #d8f3ff,
+    #fff0c7);
+
+    background-size:400% 400%;
+    animation:gradientBG 12s ease infinite;
+}
+
+@keyframes gradientBG{
+    0%{background-position:0% 50%}
+    50%{background-position:100% 50%}
+    100%{background-position:0% 50%}
+}
+
+.card{
+    width:100%;
+    max-width:750px;
+    background:rgba(255,255,255,0.25);
+    backdrop-filter:blur(18px);
+    -webkit-backdrop-filter:blur(18px);
+
+    border:1px solid rgba(255,255,255,0.3);
+
+    border-radius:30px;
+    padding:40px;
+
+    text-align:center;
+
+    box-shadow:
+    0 10px 30px rgba(0,0,0,.08),
+    0 0 40px rgba(255,255,255,.2);
+
+    position:relative;
+    z-index:10;
+}
+
+.badge{
+    display:inline-block;
+    padding:8px 18px;
+    border-radius:999px;
+    background:white;
+    color:#ff4f81;
+    font-weight:600;
+    margin-bottom:20px;
+}
+
+h1{
+    color:#ff4f81;
+    font-size:clamp(2rem,5vw,3.2rem);
+    margin-bottom:20px;
+}
+
+.message{
+    color:#444;
+    font-size:clamp(1rem,2vw,1.2rem);
+    line-height:1.9;
+    min-height:140px;
+}
+
+button{
+    margin-top:25px;
+    border:none;
+    cursor:pointer;
+    padding:15px 30px;
+    border-radius:50px;
+
+    background:#ff4f81;
+    color:white;
+
+    font-size:16px;
+    font-weight:600;
+
+    transition:.35s;
+}
+
+button:hover{
+    transform:translateY(-3px) scale(1.05);
+}
+
+.compliment{
+    margin-top:25px;
+    font-size:clamp(1.1rem,3vw,1.5rem);
+    color:#ff4f81;
+    font-weight:600;
+    min-height:50px;
+}
+
+.footer{
+    margin-top:25px;
+    color:#666;
+    font-size:14px;
+}
+
+.float{
+    position:absolute;
+    pointer-events:none;
+    animation:floatUp linear forwards;
+}
+
+@keyframes floatUp{
+    0%{
+        transform:translateY(100vh) rotate(0deg);
+        opacity:0;
+    }
+
+    20%{
+        opacity:1;
+    }
+
+    100%{
+        transform:translateY(-120px) rotate(360deg);
+        opacity:0;
+    }
+}
+
+.glow{
+    position:absolute;
+    width:300px;
+    height:300px;
+    border-radius:50%;
+    background:rgba(255,255,255,.2);
+    filter:blur(70px);
+}
+
+.glow1{
+    top:-100px;
+    left:-100px;
+}
+
+.glow2{
+    bottom:-100px;
+    right:-100px;
+}
+
+@media(max-width:768px){
+
+.card{
+padding:25px 20px;
+}
+
+.message{
+min-height:180px;
+}
+
+button{
+width:100%;
+max-width:280px;
+}
+}
+
+</style>
+</head>
+
+<body>
+
+<div class="glow glow1"></div>
+<div class="glow glow2"></div>
+
+<div class="card">
+
+<div class="badge">🌸 Just For You 🌸</div>
+
+<h1>Hey You ✨</h1>
+
+<div class="message" id="typeText"></div>
+
+<button onclick="showCompliment()">
+Click For A Smile 😊
+</button>
+
+<div class="compliment" id="compliment"></div>
+
+<div class="footer">
+Made with good vibes 🌷
+</div>
+
+</div>
+
+<script>
+
+const message =
+"You're one of those people who make conversations easy, smiles genuine, and ordinary days feel a little brighter. 😊 Sometimes it's nice to remind good people that they're appreciated, and today that person is you. ✨";
+
+let index = 0;
+
+function typeWriter(){
+
+if(index < message.length){
+
+document.getElementById("typeText").innerHTML += message.charAt(index);
+
+index++;
+
+setTimeout(typeWriter,40);
+
+}
+
+}
+
+typeWriter();
+
+const compliments = [
+
+"🌸 Your smile is genuinely adorable",
+
+"✨ You have a beautiful positive vibe",
+
+"🦋 Talking to you is always fun",
+
+"🌷 You make people feel comfortable",
+
+"💖 You're more awesome than you realize",
+
+"🌈 The world needs more people like you",
+
+"😊 Never stop being yourself",
+
+"✨ You brighten up conversations effortlessly"
+
+];
+
+let current = 0;
+
+function showCompliment(){
+
+document.getElementById("compliment").innerHTML =
+compliments[current];
+
+current++;
+
+if(current >= compliments.length){
+current = 0;
+}
+
+}
+
+function createFloatingElement(){
+
+const symbols = [
+"🌸",
+"🦋",
+"💖",
+"✨",
+"🌷",
+"💕",
+"⭐"
+];
+
+const item = document.createElement("div");
+
+item.classList.add("float");
+
+item.innerHTML =
+symbols[Math.floor(Math.random()*symbols.length)];
+
+item.style.left =
+Math.random()*100 + "vw";
+
+item.style.fontSize =
+(Math.random()*20 + 18) + "px";
+
+item.style.animationDuration =
+(Math.random()*5 + 6) + "s";
+
+document.body.appendChild(item);
+
+setTimeout(()=>{
+item.remove();
+},12000);
+
+}
+
+setInterval(createFloatingElement,350);
+
+</script>
+
+</body>
+</html>
